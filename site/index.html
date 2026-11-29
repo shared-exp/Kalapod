@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>کالاپاد — خرید و فروشت را با صدایت ثبت کن</title>
+<meta name="description" content="خرید و فروش فروشگاه را با صدا، بارکد یا چند لمس ثبت کن؛ موجودی، فاکتور و سود خودکار به‌روز می‌شود.">
+<meta name="theme-color" content="#3F5F2A">
+<meta property="og:title" content="کالاپاد — خرید و فروشت را با صدایت ثبت کن">
+<meta property="og:description" content="ثبت خرید و فروش با صدا؛ ساده، سریع و آفلاین.">
+<meta property="og:image" content="img/dashboard.webp">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --olive: #3F5F2A; --pistachio: #A9C98F; --cream: #FBF8F1; --ink: #1D1C17;
+    --bg: var(--cream); --surface: #ffffff; --soft: #F1ECDD; --text: var(--ink); --muted: #5f5c50;
+    --accent: var(--olive); --on-accent: var(--cream); --line: #e7e1d0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #131410; --surface: #1c1e17; --soft: #23261d; --text: #EEEADF; --muted: #b5b0a0;
+      --accent: var(--pistachio); --on-accent: #172210; --line: #2d3125; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: Vazirmatn, Tahoma, sans-serif; background: var(--bg); color: var(--text); line-height: 1.8; -webkit-font-smoothing: antialiased; }
+  img { max-width: 100%; display: block; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+  header { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(14px); background: color-mix(in srgb, var(--bg) 80%, transparent); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 66px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 1.3rem; color: var(--accent); text-decoration: none; }
+  .brand img { width: 34px; height: 34px; }
+  .nav-cta { text-decoration: none; font-weight: 700; color: var(--accent); padding: 8px 16px; border-radius: 12px; border: 1.5px solid currentColor; }
+
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 16px 30px; border-radius: 18px; font-weight: 700; font-size: 1.1rem; text-decoration: none; transition: transform .15s, box-shadow .2s; }
+  .btn.primary { background: var(--accent); color: var(--on-accent); box-shadow: 0 14px 30px -12px color-mix(in srgb, var(--olive) 75%, transparent); }
+  .btn.primary:hover { transform: translateY(-2px); }
+
+  /* hero */
+  .hero { position: relative; overflow: hidden; padding: 72px 0 96px; }
+  .hero::before { content: ""; position: absolute; width: 900px; height: 900px; left: -260px; top: -320px; border-radius: 50%;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--pistachio) 50%, transparent), transparent); z-index: -1; }
+  .hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; }
+  h1 { font-size: clamp(2.6rem, 6.4vw, 4.6rem); line-height: 1.2; margin: 0 0 22px; font-weight: 900; letter-spacing: -1px; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .lead { font-size: clamp(1.1rem, 2vw, 1.3rem); color: var(--muted); margin: 0 0 34px; max-width: 30em; }
+  .note { margin-top: 14px; color: var(--muted); font-size: .92rem; }
+
+  .device { justify-self: center; position: relative; width: min(330px, 80vw); }
+  .device .frame { border-radius: 46px; padding: 11px; background: #15160f;
+    box-shadow: 0 50px 90px -35px rgba(29,28,23,.55), inset 0 0 0 1.5px rgba(255,255,255,.08); }
+  .device .screen { border-radius: 36px; overflow: hidden; aspect-ratio: 1080 / 1540; background: var(--cream); }
+  .device .screen img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .chip { position: absolute; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 12px 16px;
+    box-shadow: 0 18px 40px -20px rgba(29,28,23,.35); font-weight: 700; font-size: .95rem; display: flex; gap: 10px; align-items: center; white-space: nowrap; }
+  .chip .dot { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; background: var(--soft); color: var(--accent); }
+  .chip.a { top: -4%; right: -30%; animation: bob 5s ease-in-out infinite; }
+  .chip.b { bottom: 16%; left: -30%; animation: bob 6s ease-in-out infinite reverse; }
+  @keyframes bob { 50% { transform: translateY(-8px); } }
+  @media (prefers-reduced-motion: reduce) { .chip { animation: none !important; } }
+
+  /* sections */
+  section { padding: 72px 0; }
+  .kicker { color: var(--accent); font-weight: 700; margin: 0 0 8px; }
+  h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); line-height: 1.3; margin: 0 0 14px; font-weight: 900; letter-spacing: -.5px; }
+  .sub { color: var(--muted); font-size: 1.12rem; margin: 0 0 40px; max-width: 34em; }
+
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .f { background: var(--surface); border: 1px solid var(--line); border-radius: 26px; padding: 28px; transition: transform .2s, box-shadow .2s; }
+  .f:hover { transform: translateY(-4px); box-shadow: 0 24px 44px -30px rgba(29,28,23,.4); }
+  .f .ic { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); margin-bottom: 18px; }
+  .f h3 { margin: 0 0 6px; font-size: 1.25rem; font-weight: 800; }
+  .f p { margin: 0; color: var(--muted); }
+
+  .band { background: var(--accent); color: var(--on-accent); border-radius: 40px; padding: 56px; text-align: center; }
+  .band h2 { margin-bottom: 10px; }
+  .band p { margin: 0 auto; max-width: 32em; opacity: .9; font-size: 1.15rem; }
+
+  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; align-items: start; }
+  .shot { border-radius: 30px; overflow: hidden; aspect-ratio: 1080 / 1540; border: 1px solid var(--line); background: var(--surface);
+    box-shadow: 0 30px 60px -38px rgba(29,28,23,.45); }
+  .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .shots .shot:nth-child(2) { transform: translateY(32px); }
+
+  .final { text-align: center; padding: 96px 0 72px; }
+  .final img.logo { width: 84px; height: 84px; margin: 0 auto 20px; }
+  .final .sub { margin: 0 auto 32px; }
+  footer { text-align: center; color: var(--muted); padding: 0 0 40px; font-size: .9rem; }
+
+  @media (max-width: 900px) {
+    .hero .wrap { grid-template-columns: 1fr; text-align: center; }
+    .lead { margin-inline: auto; }
+    .chip.a { right: -12%; } .chip.b { left: -12%; }
+    .features { grid-template-columns: 1fr 1fr; }
+    .band { padding: 40px 24px; border-radius: 30px; }
+  }
+  @media (max-width: 600px) {
+    .features, .shots { grid-template-columns: 1fr; }
+    .shots .shot:nth-child(2) { transform: none; }
+    .shots .shot:nth-child(n+2) { display: none; }
+    .chip { font-size: .85rem; padding: 10px 12px; }
+    .chip.a { right: -6%; } .chip.b { left: -6%; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#"><img src="img/logo.svg" alt="">کالاپاد</a>
+    <a class="nav-cta" href="#download">دانلود</a>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>خرید و فروشت را<br><em>با صدایت ثبت کن.</em></h1>
+        <p class="lead">بگو چی فروختی. کالاپاد ثبتش می‌کند، از انبار کم می‌کند و سودت را حساب می‌کند. بدون تایپ. بدون اینترنت.</p>
+        <a class="btn primary" href="__APK_URL__" download>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
+          دانلود رایگان
+        </a>
+        <div class="note">برای اندروید · نسخهٔ __VERSION__</div>
+      </div>
+      <div class="device">
+        <div class="frame"><div class="screen"><img src="img/dashboard.webp" alt="کالاپاد: فروش امروز و سود" width="1080" height="1540"></div></div>
+        <div class="chip a"><span class="dot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>«دو تا روغن فروختم»</div>
+        <div class="chip b"><span class="dot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span>ثبت شد</div>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <p class="kicker">امکانات</p>
+      <h2>ساده برای کار هر روز</h2>
+      <p class="sub">کارهای روزانهٔ فروشگاه در چند لمس، بدون فرم‌های شلوغ.</p>
+      <div class="features">
+        <div class="f"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div><h3>ثبت با صدا</h3><p>چند کالا را در یک جمله بگو؛ کالا، تعداد و قیمت خودش پر می‌شود.</p></div>
+        <div class="f"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M8 8v8M11 8v8M14 8v8M17 8v8"/></svg></div><h3>اسکن بارکد</h3><p>بارکد را با دوربین گوشی بخوان؛ بدون نیاز به اینترنت.</p></div>
+        <div class="f"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8l9-5 9 5-9 5-9-5ZM3 8v8l9 5 9-5V8M12 13v8"/></svg></div><h3>موجودی دقیق</h3><p>هر خرید با قیمت خودش ثبت می‌شود و موجودی همیشه به‌روز است.</p></div>
+        <div class="f"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>گزارش فروش و سود</h3><p>فروش، سود و پرفروش‌ترین کالاها را هر روز ببین.</p></div>
+        <div class="f"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg></div><h3>یادآوری خرید</h3><p>قبل از تمام شدن کالا خبر می‌دهد و مقدار خرید را پیشنهاد می‌کند.</p></div>
+        <div class="f"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><h3>اطلاعات روی گوشی خودت</h3><p>همه‌چیز روی گوشی می‌ماند و پشتیبان رمزدار گرفته می‌شود.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="band">
+        <h2>بعد از هر فروش، همه‌چیز خودکار به‌روز می‌شود.</h2>
+        <p>فاکتور، موجودی، نسیه و سود؛ همه همان لحظه و خودکار.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="kicker">طراحی ساده</p>
+      <h2>دکمه‌های بزرگ، صفحه‌های خلوت</h2>
+      <p class="sub">فارسی، تقویم شمسی، روشن و تیره.</p>
+      <div class="shots">
+        <div class="shot"><img src="img/dashboard.webp" alt="صفحهٔ اصلی" loading="lazy" width="1080" height="1540"></div>
+        <div class="shot"><img src="img/sales.webp" alt="فروش" loading="lazy" width="1080" height="1990"></div>
+        <div class="shot"><img src="img/reports.webp" alt="گزارش‌ها" loading="lazy" width="1080" height="2050"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final" id="download">
+    <div class="wrap">
+      <img class="logo" src="img/logo.svg" alt="">
+      <h2>کالاپاد را رایگان امتحان کن</h2>
+      <p class="sub">نصب و شروع کار کمتر از یک دقیقه طول می‌کشد.</p>
+      <a class="btn primary" href="__APK_URL__" download>دانلود کالاپاد برای اندروید</a>
+      <div class="note">نسخهٔ __VERSION__</div>
+    </div>
+  </section>
+</main>
+
+<footer>کالاپاد · ثبت خرید و فروش با صدا</footer>
+</body>
+</html>
