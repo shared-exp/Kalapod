@@ -33,6 +33,9 @@
   header .wrap { display: flex; align-items: center; justify-content: space-between; height: 66px; }
   .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 1.3rem; color: var(--accent); text-decoration: none; }
   .brand img { width: 34px; height: 34px; }
+  .nav-links { display: flex; align-items: center; gap: 18px; }
+  .nav-link { text-decoration: none; font-weight: 700; color: var(--accent); }
+  .nav-link:hover { text-decoration: underline; }
   .nav-cta { text-decoration: none; font-weight: 700; color: var(--accent); padding: 8px 16px; border-radius: 12px; border: 1.5px solid currentColor; }
 
   .btn { display: inline-flex; align-items: center; gap: 10px; padding: 16px 30px; border-radius: 18px; font-weight: 700; font-size: 1.1rem; text-decoration: none; transition: transform .15s, box-shadow .2s; }
@@ -110,7 +113,10 @@
 <header>
   <div class="wrap">
     <a class="brand" href="#"><img src="img/logo.svg" alt="">کالاپاد</a>
-    <a class="nav-cta" href="__REPO_URL__" target="_blank" rel="noopener">گیتهاب پروژه</a>
+    <div class="nav-links">
+      <a class="nav-link" href="__REPO_URL__#readme" target="_blank" rel="noopener">راهنما</a>
+      <a class="nav-cta" href="__REPO_URL__" target="_blank" rel="noopener">گیتهاب پروژه</a>
+    </div>
   </div>
 </header>
 
@@ -178,7 +184,7 @@
       <h2>کالاپاد را رایگان امتحان کن</h2>
       <p class="sub">نصب و شروع کار کمتر از یک دقیقه طول می‌کشد.</p>
       <a class="btn primary" href="__APK_URL__" download>دانلود کالاپاد برای اندروید</a>
-      <div class="note">نسخهٔ __VERSION__ · <a href="__REPO_URL__" style="color:inherit">کد منبع</a></div>
+      <div class="note">نسخهٔ __VERSION__ · <a href="__REPO_URL__#readme" style="color:inherit">راهنما</a> · <a href="__REPO_URL__" style="color:inherit">کد منبع</a></div>
     </div>
   </section>
 </main>
