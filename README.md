@@ -189,15 +189,61 @@
 
 ## ساخت از کد منبع
 
-نیازمندی‌ها: JDK 17 و Android SDK (API 35).
+### پیش‌نیازها
+
+- JDK 17
+- Android SDK با API 35 (ساده‌ترین راه: نصب Android Studio)
+- یک گوشی یا شبیه‌ساز با اندروید ۸ (API 26) یا بالاتر برای اجرا
+
+### ساخت فایل نصب
 
 ```bash
 git clone https://github.com/shared-exp/Kalapod.git
 cd Kalapod
-./gradlew assembleDebug        # فایل نصب: Kalapod-v0.N-debug.apk در پوشهٔ اصلی
-./gradlew testDebugUnitTest     # تست‌های واحد
-./gradlew connectedDebugAndroidTest   # تست‌های روی دستگاه
+./gradlew assembleDebug
 ```
+
+در ویندوز به جای `./gradlew` بنویسید `gradlew.bat`. اگر Gradle مسیر Android SDK را پیدا نکرد، فایل `local.properties` را در پوشهٔ اصلی بسازید و مسیر را در آن بنویسید:
+
+```properties
+sdk.dir=C\:\\Users\\<نام کاربری>\\AppData\\Local\\Android\\Sdk
+```
+
+پس از ساخت، فایل نصب با نام `Kalapod-v0.N-debug.apk` در پوشهٔ اصلی پروژه قرار می‌گیرد. برای نصب مستقیم روی گوشیِ وصل‌شده:
+
+```bash
+./gradlew installDebug
+```
+
+### اجرای تست‌ها
+
+```bash
+./gradlew testDebugUnitTest            # تست‌های واحد (محاسبهٔ موجودی، سود، تشخیص گفتار و …)
+./gradlew connectedDebugAndroidTest    # تست‌های روی گوشی یا شبیه‌ساز
+```
+
+### نسخه
+
+شمارهٔ نسخه در فایل `version.properties` است. پیش از هر نسخهٔ تازه، `VERSION` را یکی بالا ببرید؛ همین شماره در تنظیمات برنامه و در نام فایل نصب دیده می‌شود.
+
+### مدل تشخیص گفتار آفلاین
+
+مدل فارسی Vosk داخل کد نیست؛ خود برنامه در اولین استفاده از تشخیص آفلاین، آن را (حدود ۵۰ مگابایت) دانلود می‌کند. بقیهٔ برنامه بدون آن هم کار می‌کند.
+
+### ساختار پروژه
+
+| پوشه | محتوا |
+|---|---|
+| `app/src/main/java/ir/kalapod/app/ui` | صفحه‌ها و طراحی (Compose) |
+| `…/domain` | منطق کسب‌وکار: موجودی، سود، فاکتور، پیش‌بینی |
+| `…/data` | پایگاه داده (Room) و مخزن‌ها |
+| `…/voice` | تشخیص گفتار و درک جمله‌های فارسی |
+| `…/backup` | پشتیبان‌گیری رمزنگاری‌شده و بازیابی |
+| `…/core`، `…/di` | ابزارهای مشترک و تزریق وابستگی |
+| `site` | وب‌سایت معرفی |
+| `docs` | مشخصات کامل محصول و مجوزهای شخص ثالث |
+
+### فناوری‌ها
 
 | بخش | فناوری |
 |---|---|
@@ -208,8 +254,6 @@ cd Kalapod
 | صدا | تشخیص گفتار اندروید (آنلاین) و Vosk (آفلاین) |
 | فاکتور | Android PdfDocument |
 | پشتیبان | AES-256-GCM، WorkManager |
-
-شمارهٔ نسخه در `version.properties` است.
 
 ## مجوزها
 
